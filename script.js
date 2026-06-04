@@ -1,6 +1,7 @@
 // Obtener elementos
 const menuToggle = document.getElementById("menuToggle");
 const menu = document.getElementById("menu");
+const profileCard = document.querySelector(".profile-card");
 
 // Agregar evento al botón del menú
 menuToggle.addEventListener("click", function() {
@@ -15,3 +16,28 @@ menuLinks.forEach(link => {
         menu.classList.remove("active");
     });
 });
+
+// Efecto de tarjeta para dispositivos móviles (touch)
+if (profileCard) {
+    let isCardActive = false;
+
+    profileCard.addEventListener("touchstart", function(e) {
+        isCardActive = true;
+        profileCard.classList.add("card-active");
+    });
+
+    profileCard.addEventListener("touchend", function(e) {
+        isCardActive = false;
+        profileCard.classList.remove("card-active");
+    });
+
+    // También permitir click en desktop
+    profileCard.addEventListener("click", function() {
+        isCardActive = !isCardActive;
+        if (isCardActive) {
+            profileCard.classList.add("card-active");
+        } else {
+            profileCard.classList.remove("card-active");
+        }
+    });
+}
